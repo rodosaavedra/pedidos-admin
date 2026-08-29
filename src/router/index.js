@@ -9,6 +9,9 @@ import AlmacenesView from '@/views/AlmacenesView.vue'
 import LocalesView from '@/views/LocalesView.vue'
 import PedidosView from '@/views/PedidosView.vue'
 import InventarioMovimientoView from '@/views/InventarioMovimientoView.vue'
+import SincronizacionView from '@/views/SincronizacionView.vue'
+import CotizacionesView from '@/views/CotizacionesView.vue'
+import VentasView from '@/views/CotizacionesView.vue'
 
 const routes = [
   { path: '/login', name: 'login', component: LoginView, meta: { publica: true } },
@@ -18,8 +21,38 @@ const routes = [
   { path: '/almacenes', name: 'almacenes', component: AlmacenesView },
   { path: '/locales', name: 'locales', component: LocalesView },
   { path: '/pedidos', name: 'pedidos', component: PedidosView },
-  { path: '/inventarios/movimiento',name: 'inventario-movimiento',component: InventarioMovimientoView,
-  meta: { requiresAuth: true } }
+  {
+    path: '/inventarios/movimiento',
+    name: 'inventario-movimiento',
+    component: InventarioMovimientoView,
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/sincronizacion',
+    name: 'sincronizacion',
+    component: SincronizacionView,
+    meta: {
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/cotizaciones',
+    name: 'cotizaciones',
+    component: CotizacionesView,
+    meta: {
+      requiresAuth: true
+    }
+  }, 
+  {
+    path: '/ventas',
+    name: 'ventas',
+    component: VentasView,
+    meta: {
+      requiresAuth: true
+    }
+  }
 ]
 
 const router = createRouter({
