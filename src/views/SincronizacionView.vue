@@ -168,7 +168,7 @@ async function cargarEstado() {
     errores.value =
       data.errores
 
-    ultimaFecha =
+    ultimaFecha.value =
       mostrarFecha(data.fecha_fin)
 
   } catch (e) {
@@ -201,7 +201,7 @@ async function sincronizarTodo() {
       +
       (data.inventario?.actualizados ?? 0)
 
-    ultimaFecha =
+    ultimaFecha.value =
       mostrarFecha(data.fecha)
 
     mensaje.value =

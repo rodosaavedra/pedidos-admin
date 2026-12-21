@@ -11,7 +11,8 @@ import PedidosView from '@/views/PedidosView.vue'
 import InventarioMovimientoView from '@/views/InventarioMovimientoView.vue'
 import SincronizacionView from '@/views/SincronizacionView.vue'
 import CotizacionesView from '@/views/CotizacionesView.vue'
-import VentasView from '@/views/CotizacionesView.vue'
+import VentasView from '@/views/VentasView.vue' 
+import ComprasView from '@/views/ComprasView.vue'
 
 const routes = [
   { path: '/login', name: 'login', component: LoginView, meta: { publica: true } },
@@ -25,38 +26,66 @@ const routes = [
     path: '/inventarios/movimiento',
     name: 'inventario-movimiento',
     component: InventarioMovimientoView,
-    meta: {
-      requiresAuth: true
-    }
   },
   {
     path: '/sincronizacion',
     name: 'sincronizacion',
     component: SincronizacionView,
-    meta: {
-      requiresAuth: true
-    }
   },
   {
     path: '/cotizaciones',
     name: 'cotizaciones',
     component: CotizacionesView,
-    meta: {
-      requiresAuth: true
-    }
-  }, 
+  },
   {
     path: '/ventas',
     name: 'ventas',
     component: VentasView,
-    meta: {
-      requiresAuth: true
-    }
-  }
+  },
+  {
+    path: '/compras',
+    name: 'compras',
+    component: ComprasView,
+  },
+  {
+    path: '/administracion',
+    name: 'administracion',
+    component: () => import('@/views/AdministracionDashboard.vue'),
+  },
+  {
+    path: '/administracion/categorias',
+    name: 'admin-categorias',
+    component: () => import('@/views/CategoriasView.vue'),
+  },
+  {
+    path: '/administracion/marcas',
+    name: 'admin-marcas',
+    component: () => import('@/views/MarcasView.vue'),
+  },
+  {
+    path: '/administracion/proveedores',
+    name: 'admin-proveedores',
+    component: () => import('@/views/ProveedoresView.vue'),
+  },
+  {
+    path: '/administracion/clientes',
+    name: 'admin-clientes',
+    component: () => import('@/views/ClientesView.vue'),
+  },
+  {
+    path: '/administracion/almacenes',
+    name: 'admin-almacenes',
+    component: AlmacenesView,
+  },
+  {
+    path: '/administracion/locales',
+    name: 'admin-locales',
+    component: LocalesView,
+  },
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
 

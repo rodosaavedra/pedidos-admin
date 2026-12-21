@@ -1,8 +1,13 @@
 import axios from 'axios'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? 'http://localhost:8000/api'
+    : 'https://kndigitalsystem.com/pedidos-api/public/api')
+
 const BASE_URL = API_URL.replace(/\/api$/, '')
-//baseURL: 'https://kndigitalsystem.com/api_pedidos/public/api',
+
 const api = axios.create({
   baseURL: API_URL,
   withCredentials: true,

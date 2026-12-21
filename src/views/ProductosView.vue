@@ -300,15 +300,29 @@ async function guardar() {
   guardando.value = true
   formError.value = ''
   try {
-    if (editando.value) {
-      await api.put(`/admin/productos/${editando.value.id}`, form.value)
-    } else {
-      await api.post('/admin/productos', form.value)
+    const payload = {
+      codigo: form.value.codigo,
+      descripcion: form.value.nombre,      // nombre -> descripcion
+      categoria_id: form.value.categoria_id,
+      marca_id: form.value.marca_id,
+      precio: form.value.precio_venta,     // precio_venta -> precio
+      stock: form.value.stock_minimo,      // stock_minimo -> stock
+      activo: form.value.activo,
     }
+
+    if (editando.value) {
+      await api.put(`/admin/productos/${editando.value.id}`, payload)   // <- payload, no form.value
+    } else {
+      await api.post('/admin/productos', payload)                       // <- payload, no form.value
+    }
+
     modal.value = false
     await cargar()
   } catch (e) {
     formError.value = e.response?.data?.message || 'No se pudo guardar el producto.'
+    if (e.response?.data?.errors) {
+      console.log(e.response.data.errors)
+    }
   } finally {
     guardando.value = false
   }

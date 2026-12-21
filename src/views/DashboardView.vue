@@ -28,30 +28,14 @@
         </span>
       </router-link>
 
-
-      <!-- =========================
-           ALMACENES
-      ========================== -->
-      <router-link to="/almacenes" class="tarjeta-menu">
-        <span class="icono">🏭</span>
-        <span class="titulo">Almacenes</span>
+      <router-link to="/administracion" class="tarjeta-menu tarjeta-administracion">
+        <span class="icono">⚙️</span>
+        <span class="titulo">Administración</span>
         <span class="descripcion">
-          Ubicaciones de stock
+          Locales, almacenes, proveedores, clientes, categorías y marcas
         </span>
       </router-link>
-
-
-      <!-- =========================
-           LOCALES
-      ========================== -->
-      <router-link to="/locales" class="tarjeta-menu">
-        <span class="icono">🏪</span>
-        <span class="titulo">Locales</span>
-        <span class="descripcion">
-          Puntos de venta
-        </span>
-      </router-link>
-
+  
 
       <!-- =========================
            PEDIDOS
@@ -101,6 +85,17 @@
         <span class="titulo">Ventas</span>
         <span class="descripcion">
           Convertir cotizaciones en ventas
+        </span>
+      </router-link>
+
+      <!-- =========================
+     COMPRAS
+      ========================== -->
+      <router-link to="/compras" class="tarjeta-menu tarjeta-compras">
+        <span class="icono">🛒</span>
+        <span class="titulo">Compras</span>
+        <span class="descripcion">
+          Registrar ingresos de mercadería
         </span>
       </router-link>
 
@@ -188,6 +183,21 @@
 =================================== */
 
 .tarjeta-ventas {
+  border-top: 4px solid var(--color-primary);
+}
+
+/* ===================================
+   ADMINISTRACIÓN
+=================================== */
+
+.tarjeta-administracion {
+  border-top: 4px solid var(--color-primary-dark);
+}
+/* ===================================
+   COMPRAS
+=================================== */
+
+.tarjeta-compras {
   border-top: 4px solid var(--color-primary);
 }
 </style>
